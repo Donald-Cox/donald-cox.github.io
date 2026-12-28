@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company platform | Donald Cox</title>
+<style>
+/* ==== NB SHARED TOKENS v1 ====================================================
+   Keep this block byte-identical across every demo file. If it changes,
+   run demos/sync-shared.py so every demo stays in step.
+   ========================================================================== */
+:root{
+  --ink:#0d1014;
+  --panel:#141920;
+  --panel-2:#1a212a;
+  --well:#0a0d11;
+  --rule:#28323d;
+  --rule-soft:#1f2731;
+  --text:#d5dde5;
+  --text-hi:#f2f6fa;
+  --dim:#8f9ba8;
+  --dimmer:#7f8b98;
+  --copper:#c9773c;
+  --copper-hi:#e69a55;
+  --copper-dim:#7a4823;
+  --ok:#6f9b6a;
+  --warn:#c2a03c;
+  --stop:#de6653;
+  --model:#7196b8;
+  --code:#c9773c;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --t-fast:120ms cubic-bezier(.2,0,0,1);
+  --t-mech:260ms cubic-bezier(.33,0,.15,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),
+    radial-gradient(120% 80% at 50% -10%,rgba(201,119,60,.07),transparent 60%);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 64px}
+.lab{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.num{font-variant-numeric:tabular-nums}
+.prose{font-family:var(--serif);font-size:15.5px;line-height:1.62;color:var(--text)}
+.prose p{margin:0 0 .85em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{
+  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  padding:9px 16px;border:1px solid var(--rule);background:var(--panel-2);color:var(--text);
+  transition:border-color var(--t-fast),background var(--t-fast),color var(--t-fast);
+}
+.btn:hover:not(:disabled){border-color:var(--copper);color:var(--text-hi)}
+.btn:focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-p{background:var(--copper);border-color:var(--copper);color:#160d06;font-weight:700}
+.btn-p:hover:not(:disabled){background:var(--copper-hi);border-color:var(--copper-hi);color:#160d06}
+.panel{background:var(--panel);border:1px solid var(--rule-soft)}
+.panel-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 14px;border-bottom:1px solid var(--rule-soft);background:var(--panel-2);
+}
+.rule{height:1px;background:var(--rule-soft);border:0;margin:0}
+.sw{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .track{
+  width:34px;height:16px;background:var(--well);border:1px solid var(--rule);
+  position:relative;flex:none;transition:border-color var(--t-fast),background var(--t-fast);
+}
+.sw .track::after{
+  content:"";position:absolute;top:1px;left:1px;width:12px;height:12px;background:var(--dimmer);
+  transition:transform var(--t-mech),background var(--t-mech);
+}
+.sw input:checked + .track{border-color:var(--copper-dim);background:#1b120a}
+.sw input:checked + .track::after{transform:translateX(16px);background:var(--copper)}
+.sw input:focus-visible + .track{outline:2px solid var(--copper-hi);outline-offset:2px}
+.sw .txt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.sw input:checked ~ .txt{color:var(--text)}
+.banner{
+  border:1px solid var(--rule-soft);border-left:2px solid var(--copper-dim);
+  background:linear-gradient(90deg,rgba(201,119,60,.06),transparent 60%);
+  padding:9px 14px;font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6;
+}
+details.drawer{border:1px solid var(--rule-soft);background:var(--panel);margin-top:18px}
+details.drawer > summary{
+  padding:11px 14px;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);list-style:none;display:flex;align-items:center;gap:10px;
+}
+details.drawer > summary::-webkit-details-marker{display:none}
+details.drawer > summary::before{content:"+";color:var(--copper);font-weight:700}
+details.drawer[open] > summary::before{content:"-"}
+details.drawer > summary:hover{color:var(--text)}
+.drawer-body{padding:4px 18px 20px;border-top:1px solid var(--rule-soft)}
+@media (max-width:720px){ .wrap{padding:14px 12px 48px} }
+/* ==== END NB SHARED TOKENS ================================================ */
+
+.mast{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px}
+.mast h1{font-size:15px;letter-spacing:.2em;text-transform:uppercase;margin:0;font-weight:700;color:var(--text-hi)}
+.mast h1 span{color:var(--copper)}
+.stack{display:grid;gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.pad{padding:12px 14px}
+.hint{font-size:12px;color:var(--dim);line-height:1.65;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn.on{border-color:var(--copper);color:var(--text-hi);background:#1b120a}
+.tabs{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.tabs span{background:var(--panel);padding:8px 12px;font-size:11.5px;color:var(--text)}
+.item{padding:11px 14px;border-bottom:1px solid var(--rule-soft)}
+.item:last-child{border-bottom:0}
+.item b{font-weight:400;color:var(--text-hi);display:block}
+.item p{margin:4px 0 0;font-size:12px;color:var(--dim);line-height:1.55}
+.item .btn{margin-top:9px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule);color:var(--dim);padding:1px 7px;margin-bottom:6px}
+.tag.act{border-color:var(--copper);color:var(--copper-hi)}
+.empty{padding:22px 14px;font-size:12px;color:var(--dim);line-height:1.7}
+.answer{border:1px solid var(--rule);background:var(--well);padding:11px 13px;font-size:12px;line-height:1.6;color:var(--dim);margin-top:12px}
+.answer b{display:block;font-weight:700;color:var(--text-hi);margin-bottom:2px}
+.answer.ok b{color:var(--ok)}.answer.no b{color:var(--stop)}.answer.bad{border-color:var(--stop)}.answer.bad b{color:var(--stop)}
+.desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--rule-soft)}
+.desks div{background:var(--panel);padding:11px 13px;font-size:11.5px;color:var(--dim)}
+.desks b{display:block;font-weight:400;font-size:20px;color:var(--text-hi)}
+.desks div.has b{color:var(--copper-hi)}
+.log{margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--dim);line-height:1.6}
+.log li{padding:6px 14px;border-bottom:1px solid var(--rule-soft)}
+</style>
+<meta name="description" content="Interactive demo: one event reaches every department that needs it, and the server checks each request instead of trusting a hidden button. Runs on invented data.">
+<link rel="canonical" href="https://doncox.ai/demos/06-company-platform.html">
+<meta name="theme-color" content="#07090c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doncox.ai/demos/06-company-platform.html">
+<meta property="og:title" content="Company platform | Donald Cox">
+<meta property="og:description" content="Interactive demo: one event reaches every department that needs it, and the server checks each request instead of trusting a hidden button. Runs on invented data.">
+<meta property="og:site_name" content="Donald Cox">
+<meta property="og:image" content="https://doncox.ai/assets/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Donald Cox: I design and build the AI systems that run businesses.">
+<meta name="twitter:image" content="https://doncox.ai/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<main>
+<div class="wrap">
+
+  <div class="banner">Demonstration environment. Invented company, people and records. It shows the approach behind a platform in use at a manufacturer, cut down to one screen.</div>
+  <div class="mast"><h1>Northbeam <span>Precision</span> / Company platform</h1><button class="btn" id="reset">Reset</button></div>
+
+  <div class="stack">
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">1. Something happens</span><span class="lab">recorded once</span></div>
+      <div class="pad"><p class="hint">Press one, then sign in at different desks below. Nobody has to phone anybody.</p><div class="row" id="events"></div></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">Waiting on each desk</span><span class="lab" id="ownerNote"></span></div>
+      <div class="desks" id="counts"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">2. Sign in as</span><span class="lab">each desk sees its own work</span></div>
+      <div class="pad"><div class="row" id="signin"></div></div>
+    </section>
+
+    <div class="split">
+      <section class="panel">
+        <div class="panel-hd"><span class="lab" id="deskName"></span><span class="lab" id="deskCount"></span></div>
+        <div class="tabs" id="tabs"></div>
+        <div id="items"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-hd"><span class="lab">3. Ask for more than the screen offers</span></div>
+        <div class="pad">
+          <p class="hint">A hidden button stops an honest click. It does not stop a request sent straight to the server, so the server checks every one.</p>
+          <div class="row" id="asks"></div>
+          <div class="answer" id="answer" aria-live="polite"><b>No request sent yet</b>Pick one above.</div>
+          <p style="margin:14px 0 8px" class="lab">Break it</p>
+          <label class="sw"><input type="checkbox" id="swScreen"><span class="track"></span><span class="txt">Only hide the buttons, skip the server check</span></label>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">Server record</span><span class="lab">who did what, newest first</span></div>
+      <ul class="log" id="log"></ul>
+    </section>
+  </div>
+
+  <details class="drawer"><summary>How this works</summary><div class="drawer-body"><div class="prose">
+    <p><b>One record, many desks.</b> The old way was a phone call, a note or a walk across the building. Here an event is written once, and each desk that needs it reads the same record. When one desk finishes its part, every other desk sees that too.</p>
+    <p><b>Needs you, or just so you know.</b> A desk only gets a task when it has something to do. Everyone else gets a line of information. That difference keeps the list short enough to trust.</p>
+    <p><b>The server decides who can do what.</b> The screen hides what you can't use, because that is tidy. The server checks again on every request, because that is what protects the record. Turn on the switch above to see what happens when a system relies on the screen alone.</p>
+    <p><b>The owner's desk.</b> Nothing in this demo needs the owner. The people at each desk have what they need to finish the job, and the owner can look at any time without being asked.</p>
+    <p><b>What is real.</b> The production platform has more desks and far more in each one. This page uses invented names, records and rules, and none of its data comes from the company.</p>
+  </div></div></details>
+</div>
+</main>
+<script>
+"use strict";
+/* Company platform, demo. Invented records. No randomness, so the test can assert outcomes. */
+const DESKS = {
+  receiving:  { name: "Receiving",  caps: ["receiving", "messages"] },
+  shipping:   { name: "Shipping",   caps: ["shipping", "messages"] },
+  machining:  { name: "Machining",  caps: ["parts", "messages"] },
+  service:    { name: "Service desk", caps: ["service", "parts", "messages"] },
+  marketing:  { name: "Marketing",  caps: ["marketing", "messages"] },
+  accounting: { name: "Accounting", caps: ["books", "reports", "messages"] },
+  owner:      { name: "Owner",      caps: ["receiving", "shipping", "parts", "service", "marketing", "books", "reports", "messages"] }
+};
+const TABS = { receiving: "Receiving", shipping: "Shipping checks", parts: "Parts", service: "Service jobs", marketing: "Marketing", books: "Invoices", reports: "Reports", messages: "Messages" };
+const EVENTS = [
+  { id: "wrongbox", label: "Shipping stops a wrong box", title: "Order NB-30418 is on hold. The box holds the wrong torque head.",
+    act: { shipping: "Swap the part and check the box again." }, info: { machining: "The standard torque head count may be off by one." } },
+  { id: "dropoff", label: "A customer drops off a repair", title: "Service job SD-112 was checked in at the counter.",
+    act: { service: "Review the job and approve it." }, info: { accounting: "A deposit was taken with this job." } },
+  { id: "lowstock", label: "The last guide rod is used", title: "No 0.375 in guide rods are left on the shelf.",
+    act: { machining: "Cut the next batch." }, info: { marketing: "Guide rods are out of this week's email until they are back.", service: "Jobs that need this rod will wait." } },
+  { id: "pallet", label: "A pallet arrives", title: "A pallet of abrasive discs is on the dock.",
+    act: { receiving: "Photograph the labels and confirm the count." }, info: { accounting: "A receipt is coming.", marketing: "Abrasive discs will be back in stock today." } },
+  { id: "email", label: "An email is ready to approve", title: "The spring service email is written and waiting.",
+    act: { marketing: "Read it and approve it, or send it back." }, info: { service: "Expect more drop-offs if it goes out." } }
+];
+const REQUESTS = [
+  { id: "invoices", label: "Open customer invoices", cap: "books", got: "Every customer invoice came back." },
+  { id: "approve", label: "Approve a marketing email", cap: "marketing", got: "The email was approved." },
+  { id: "release", label: "Release a held order", cap: "shipping", got: "The held order was released." },
+  { id: "job", label: "Open a service job", cap: "service", got: "The job and its customer came back." }
+];
+const STATE = { desk: "shipping", open: [], log: [], answer: null };
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+function can(desk, cap) { return DESKS[desk].caps.indexOf(cap) >= 0; }
+function record(text) { STATE.log.unshift(text); if (STATE.log.length > 8) STATE.log.pop(); }
+
+/* The server. The screen never gets to answer this question for it. */
+function request(desk, id, screenOnly) {
+  const r = REQUESTS.find(x => x.id === id), allowed = can(desk, r.cap);
+  if (allowed) { record(DESKS[desk].name + ": " + r.label.toLowerCase() + ". Allowed."); return { ok: true, allowed: true, text: r.got }; }
+  if (screenOnly) { record(DESKS[desk].name + ": " + r.label.toLowerCase() + ". Not allowed, but nothing checked."); return { ok: true, allowed: false, text: r.got }; }
+  record(DESKS[desk].name + ": " + r.label.toLowerCase() + ". Refused.");
+  return { ok: false, allowed: false, text: "The " + DESKS[desk].name + " sign-in does not have that permission. Nothing was sent back." };
+}
+function fire(id) {
+  if (STATE.open.some(o => o.id === id)) return false;
+  const e = EVENTS.find(x => x.id === id);
+  STATE.open.unshift({ id: e.id, title: e.title, act: e.act, info: e.info });
+  record(e.title); return true;
+}
+function finish(desk, id) {
+  const o = STATE.open.find(x => x.id === id);
+  if (!o || !o.act[desk]) return false;
+  STATE.open = STATE.open.filter(x => x !== o);
+  record(DESKS[desk].name + " finished: " + o.title); return true;
+}
+function deskItems(desk) {
+  if (desk === "owner") return STATE.open.map(o => ({ o: o, act: false, text: "With " + Object.keys(o.act).map(d => DESKS[d].name).join(", ") + "." }));
+  return STATE.open.filter(o => o.act[desk] || o.info[desk]).map(o => ({ o: o, act: Boolean(o.act[desk]), text: o.act[desk] || o.info[desk] }));
+}
+function waiting(desk) { return STATE.open.filter(o => o.act[desk]).length; }
+
+function draw() {
+  const d = STATE.desk;
+  clear($("events")); EVENTS.forEach(e => { const b = el("button", "btn", e.label); b.disabled = STATE.open.some(o => o.id === e.id); b.addEventListener("click", () => { fire(e.id); draw(); }); $("events").appendChild(b); });
+  clear($("counts")); Object.keys(DESKS).forEach(k => { const n = waiting(k), c = el("div", n ? "has" : ""); c.appendChild(el("b", "num", String(n))); c.appendChild(el("span", "", DESKS[k].name)); $("counts").appendChild(c); });
+  $("ownerNote").textContent = waiting("owner") + " need the owner";
+  clear($("signin")); Object.keys(DESKS).forEach(k => { const b = el("button", "btn" + (k === d ? " on" : ""), DESKS[k].name); b.setAttribute("aria-pressed", String(k === d)); b.addEventListener("click", () => { STATE.desk = k; STATE.answer = null; draw(); }); $("signin").appendChild(b); });
+  $("deskName").textContent = DESKS[d].name; $("deskCount").textContent = waiting(d) + " to do";
+  clear($("tabs")); DESKS[d].caps.forEach(c => $("tabs").appendChild(el("span", "", TABS[c])));
+  clear($("items")); const items = deskItems(d);
+  if (!items.length) $("items").appendChild(el("div", "empty", STATE.open.length ? "Nothing for this desk. The open work belongs to someone else." : "Nothing is waiting. Make something happen above."));
+  items.forEach(i => {
+    const n = el("div", "item"); n.appendChild(el("span", "tag" + (i.act ? " act" : ""), i.act ? "Needs you" : "For information"));
+    n.appendChild(el("b", "", i.o.title)); n.appendChild(el("p", "", i.text));
+    if (i.act) { const b = el("button", "btn btn-p", "Mark done"); b.addEventListener("click", () => { finish(d, i.o.id); draw(); }); n.appendChild(b); }
+    $("items").appendChild(n);
+  });
+  clear($("asks")); REQUESTS.forEach(r => { const b = el("button", "btn", r.label); b.addEventListener("click", () => { STATE.answer = request(d, r.id, $("swScreen").checked); draw(); }); $("asks").appendChild(b); });
+  const a = STATE.answer, box = $("answer"); clear(box);
+  box.className = "answer" + (!a ? "" : !a.ok ? " no" : a.allowed ? " ok" : " bad");
+  box.appendChild(el("b", "", !a ? "No request sent yet" : !a.ok ? "Refused by the server" : a.allowed ? "Allowed" : "It went through, and it should not have"));
+  box.appendChild(el("span", "", !a ? "Pick one above. You are signed in as " + DESKS[d].name + "." : a.ok && !a.allowed ? a.text + " The button was hidden, and that was the only thing in the way." : a.text));
+  clear($("log")); if (!STATE.log.length) $("log").appendChild(el("li", "", "Nothing recorded yet."));
+  STATE.log.forEach(t => $("log").appendChild(el("li", "", t)));
+}
+function resetAll() { STATE.desk = "shipping"; STATE.open = []; STATE.log = []; STATE.answer = null; $("swScreen").checked = false; }
+$("reset").addEventListener("click", () => { resetAll(); draw(); });
+$("swScreen").addEventListener("change", () => { STATE.answer = null; draw(); });
+draw();
+</script>
+<footer style="padding:18px 14px;font:13px/1.5 system-ui,sans-serif;color:#9aa4af;background:#07090c">Made-up data. <a href="/" style="color:#7cc8ff">Donald Cox</a> · <a href="/donald-cox-resume.pdf" style="color:#7cc8ff" target="_blank" rel="noopener">Resume</a> · <a href="mailto:don@doncox.ai" style="color:#7cc8ff">don@doncox.ai</a> · <a href="/privacy/" style="color:#7cc8ff">Privacy</a> · <a href="/terms/" style="color:#7cc8ff">Terms</a></footer>
+</body>
+</html>

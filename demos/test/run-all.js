@@ -12,7 +12,8 @@ const { execFileSync } = require("child_process");
 
 const SRC = path.join(__dirname, "..");
 const TESTS = ["intake.test.js", "inventory-sync.test.js", "production-ledger.test.js",
-               "verification-kiosk.test.js", "watchtower.test.js"];
+               "verification-kiosk.test.js", "watchtower.test.js",
+               "company-platform.test.js", "service-desk.test.js", "marketing-suite.test.js"];
 
 let failed = 0;
 function line(ok, msg) {
@@ -36,7 +37,7 @@ TESTS.forEach(t => {
 
 console.log("\n== across the set ==");
 const pages = fs.readdirSync(SRC).filter(f => /\.html$/.test(f)).sort();
-line(pages.length === 6, "six pages present, five demos and the gallery (" + pages.length + ")");
+line(pages.length === 9, "nine pages present, eight demos and the gallery (" + pages.length + ")");
 
 /* Self-contained: a demo that reaches the network is not publishable as one file.
    A canonical link names the page and fetches nothing, so it is the one exception. */

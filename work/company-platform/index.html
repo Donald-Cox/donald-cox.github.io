@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One platform for the whole company | Donald Cox</title>
+<meta name="description" content="How I am bringing a manufacturer's departments into one platform, from the service desk to marketing, with permissions and approvals enforced on the server.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="One platform for the whole company | Donald Cox">
+<meta property="og:description" content="How I am bringing a manufacturer's departments into one platform, from the service desk to marketing, with permissions and approvals enforced on the server.">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#07090c">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="canonical" href="https://doncox.ai/work/company-platform/">
+<meta property="og:url" content="https://doncox.ai/work/company-platform/">
+<meta property="og:image" content="https://doncox.ai/assets/og.jpg">
+<meta property="og:site_name" content="Donald Cox">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Donald Cox: I design and build the AI systems that run businesses.">
+<meta name="twitter:image" content="https://doncox.ai/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="page">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="name" href="/">Donald Cox</a><nav aria-label="Main"><a href="/#systems">Systems</a><a href="/#detail">Results</a><a href="/#ship">How I ship</a><a href="/#demos">Demos</a><a href="/donald-cox-resume.pdf" target="_blank" rel="noopener">Resume</a><a href="/#contact">Contact</a></nav></div></header>
+<nav aria-label="Breadcrumb" class="wrap crumb"><a href="/">Donald Cox</a> / <a href="/work/operations-platform/">Five systems</a></nav>
+<main id="main" class="wrap study">
+<h1>One platform for the whole company</h1>
+<dl class="summary">
+<dt>The system</dt><dd>One web app where each department at a precision manufacturer signs in and sees its own work: shipping checks, parts, service jobs, marketing, reports and team messages.</dd>
+<dt>Results</dt><dd>By my account, the <span data-claim="O-away">owners can step away for months at a time</span>, several times a year. The work that used to wait on them now runs through the systems and the people at each desk.</dd>
+<dt>Status</dt><dd>Live and in use, and still growing. What is live, in testing and planned is listed below.</dd>
+<dt>My role</dt><dd>Architect and engineer, from design through production support.</dd>
+</dl>
+
+<h2>What it replaced</h2>
+<p>Each department had its own tools, papers and spreadsheets. When one needed to know something from another, a person had to ask, and the hard questions ended up with the owners. The answers existed. They were just in someone else's hands.</p>
+
+<h2>How the departments share one place</h2>
+<p>The platform grew out of the watcher in my <a href="/work/operations-platform/">first five systems</a>, and those systems are being brought into it. Each one keeps doing its own job. The platform is where people see the work and act on it.</p>
+<figure class="diagram">
+<svg viewBox="0 0 640 214" role="img" aria-labelledby="suite-t">
+<title id="suite-t">Six areas of work sit on one platform: shipping checks, parts, service jobs, marketing, reports and messages. Every request passes a permission check on the server.</title>
+<rect class="box" x="10" y="16" width="195" height="44" rx="4"/><text x="107" y="43" text-anchor="middle">Shipping checks</text>
+<rect class="box" x="222" y="16" width="195" height="44" rx="4"/><text x="319" y="43" text-anchor="middle">Parts tracking</text>
+<rect class="box" x="435" y="16" width="195" height="44" rx="4"/><text x="532" y="43" text-anchor="middle">Service desk</text>
+<rect class="box" x="10" y="72" width="195" height="44" rx="4"/><text x="107" y="99" text-anchor="middle">Marketing suite</text>
+<rect class="box" x="222" y="72" width="195" height="44" rx="4"/><text x="319" y="99" text-anchor="middle">Reports</text>
+<rect class="box" x="435" y="72" width="195" height="44" rx="4"/><text x="532" y="99" text-anchor="middle">Team messages</text>
+<path class="wire" d="M107 60 V72 M319 60 V72 M532 60 V72 M107 116 V152 M319 116 V152 M532 116 V152"/>
+<rect class="box" x="10" y="152" width="620" height="46" rx="4"/><text x="320" y="180" text-anchor="middle">One server checks who is asking, every time</text>
+</svg>
+<figcaption>Each sign-in opens only the areas that person needs.</figcaption>
+</figure>
+
+<h2>Service desk</h2>
+<p>Repair and custom work used to start on a paper form. Now the customer checks in on a counter tablet that asks a few short questions. AI reads the name and address from a photo of their ID, so nobody has to spell a street across a counter. The job is then tracked until it is picked up, and the printed job sheet carries a code that opens the same job on a phone or tablet.</p>
+<p>If the details match exactly one customer on file, the job links by itself. If they match two or none, a person decides.</p>
+<p class="demo-link"><a href="/demos/07-service-desk.html" target="_blank" rel="noopener">Run the service desk demo</a></p>
+
+<h2>Marketing suite</h2>
+<p>The suite groups customers by what they buy, sends abandoned cart emails and tracks the sales that follow. A small share of the people who qualify are held back on purpose, so the results can be compared with doing nothing.</p>
+<p>An email program goes live only after a person approves it. That approval covers the exact wording and audience they saw. Change either one and it no longer counts.</p>
+<p class="demo-link"><a href="/demos/08-marketing-suite.html" target="_blank" rel="noopener">Run the marketing demo</a></p>
+
+<h2>Safeguards</h2>
+<p><strong>The server decides.</strong> Hiding a button keeps a screen tidy, but it protects nothing. Each request is checked against what that sign-in is allowed to do.</p>
+<p><strong>The counter tablet is boxed in.</strong> A customer using it can start a job and reach nothing else.</p>
+<p><strong>New rules run silently first.</strong> Product targeting makes its choices each night and sends nothing. I tested its rule on past orders before that.</p>
+<p><strong>Releases are built to be undone.</strong> The data is copied first, and the way back is written before a release goes out.</p>
+
+<h2>Where it stands</h2>
+<div class="table-wrap">
+<table class="numbers">
+<thead><tr><th>Part</th><th>Status, December 2026</th></tr></thead>
+<tbody>
+<tr><td>Shipping checks, parts tracking, reports and messages</td><td>Live</td></tr>
+<tr><td>Service desk: tablet check-in, ID reading, job tracking and job sheets</td><td>Live</td></tr>
+<tr><td>Service desk: building the invoice from the job, and emailing the customer</td><td>Built, not in regular use</td></tr>
+<tr><td>Marketing: customer groups, sales tracking and abandoned cart emails</td><td>Live. Cart emails since <span data-claim="M-cart">December 2026</span></td></tr>
+<tr><td>Marketing: welcome email</td><td>In test mode</td></tr>
+<tr><td>Marketing: product targeting</td><td>Running without sending</td></tr>
+<tr><td>Moving the remaining automations and spreadsheets in</td><td>Planned</td></tr>
+</tbody>
+</table>
+</div>
+<p>The marketing suite is too new for me to say what it has earned. The time the owners can take away is what I have seen myself, not something the system measures.</p>
+
+<h2>My role</h2>
+<p>I am the architect and engineer of the platform. I work out with each department what it needs, decide how it gets built, and answer for it in production. I direct Claude Code agents to write much of the code, and changes are reviewed and tested before they go live.</p>
+<p class="demo-link"><a href="/demos/06-company-platform.html" target="_blank" rel="noopener">Run the company platform demo</a> on made-up data.</p>
+</main>
+<footer class="site-foot"><div class="wrap"><p>Donald Cox</p><p class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/Donald-Cox" target="_blank" rel="noopener">GitHub</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marketing suite | Donald Cox</title>
+<style>
+/* ==== NB SHARED TOKENS v1 ====================================================
+   Keep this block byte-identical across every demo file. If it changes,
+   run demos/sync-shared.py so every demo stays in step.
+   ========================================================================== */
+:root{
+  --ink:#0d1014;
+  --panel:#141920;
+  --panel-2:#1a212a;
+  --well:#0a0d11;
+  --rule:#28323d;
+  --rule-soft:#1f2731;
+  --text:#d5dde5;
+  --text-hi:#f2f6fa;
+  --dim:#8f9ba8;
+  --dimmer:#7f8b98;
+  --copper:#c9773c;
+  --copper-hi:#e69a55;
+  --copper-dim:#7a4823;
+  --ok:#6f9b6a;
+  --warn:#c2a03c;
+  --stop:#de6653;
+  --model:#7196b8;
+  --code:#c9773c;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --t-fast:120ms cubic-bezier(.2,0,0,1);
+  --t-mech:260ms cubic-bezier(.33,0,.15,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),
+    radial-gradient(120% 80% at 50% -10%,rgba(201,119,60,.07),transparent 60%);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 64px}
+.lab{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.num{font-variant-numeric:tabular-nums}
+.prose{font-family:var(--serif);font-size:15.5px;line-height:1.62;color:var(--text)}
+.prose p{margin:0 0 .85em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{
+  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  padding:9px 16px;border:1px solid var(--rule);background:var(--panel-2);color:var(--text);
+  transition:border-color var(--t-fast),background var(--t-fast),color var(--t-fast);
+}
+.btn:hover:not(:disabled){border-color:var(--copper);color:var(--text-hi)}
+.btn:focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-p{background:var(--copper);border-color:var(--copper);color:#160d06;font-weight:700}
+.btn-p:hover:not(:disabled){background:var(--copper-hi);border-color:var(--copper-hi);color:#160d06}
+.panel{background:var(--panel);border:1px solid var(--rule-soft)}
+.panel-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 14px;border-bottom:1px solid var(--rule-soft);background:var(--panel-2);
+}
+.rule{height:1px;background:var(--rule-soft);border:0;margin:0}
+.sw{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .track{
+  width:34px;height:16px;background:var(--well);border:1px solid var(--rule);
+  position:relative;flex:none;transition:border-color var(--t-fast),background var(--t-fast);
+}
+.sw .track::after{
+  content:"";position:absolute;top:1px;left:1px;width:12px;height:12px;background:var(--dimmer);
+  transition:transform var(--t-mech),background var(--t-mech);
+}
+.sw input:checked + .track{border-color:var(--copper-dim);background:#1b120a}
+.sw input:checked + .track::after{transform:translateX(16px);background:var(--copper)}
+.sw input:focus-visible + .track{outline:2px solid var(--copper-hi);outline-offset:2px}
+.sw .txt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.sw input:checked ~ .txt{color:var(--text)}
+.banner{
+  border:1px solid var(--rule-soft);border-left:2px solid var(--copper-dim);
+  background:linear-gradient(90deg,rgba(201,119,60,.06),transparent 60%);
+  padding:9px 14px;font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6;
+}
+details.drawer{border:1px solid var(--rule-soft);background:var(--panel);margin-top:18px}
+details.drawer > summary{
+  padding:11px 14px;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);list-style:none;display:flex;align-items:center;gap:10px;
+}
+details.drawer > summary::-webkit-details-marker{display:none}
+details.drawer > summary::before{content:"+";color:var(--copper);font-weight:700}
+details.drawer[open] > summary::before{content:"-"}
+details.drawer > summary:hover{color:var(--text)}
+.drawer-body{padding:4px 18px 20px;border-top:1px solid var(--rule-soft)}
+@media (max-width:720px){ .wrap{padding:14px 12px 48px} }
+/* ==== END NB SHARED TOKENS ================================================ */
+
+.mast{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px}
+.mast h1{font-size:15px;letter-spacing:.2em;text-transform:uppercase;margin:0;font-weight:700;color:var(--text-hi)}
+.mast h1 span{color:var(--copper)}
+.stack{display:grid;gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.pad{padding:12px 14px}
+.hint{font-size:12px;color:var(--dim);line-height:1.65;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn.on{border-color:var(--copper);color:var(--text-hi);background:#1b120a}
+.tabs{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.tabs span{background:var(--panel);padding:8px 12px;font-size:11.5px;color:var(--text)}
+.item{padding:11px 14px;border-bottom:1px solid var(--rule-soft)}
+.item:last-child{border-bottom:0}
+.item b{font-weight:400;color:var(--text-hi);display:block}
+.item p{margin:4px 0 0;font-size:12px;color:var(--dim);line-height:1.55}
+.item .btn{margin-top:9px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule);color:var(--dim);padding:1px 7px;margin-bottom:6px}
+.tag.act{border-color:var(--copper);color:var(--copper-hi)}
+.empty{padding:22px 14px;font-size:12px;color:var(--dim);line-height:1.7}
+.answer{border:1px solid var(--rule);background:var(--well);padding:11px 13px;font-size:12px;line-height:1.6;color:var(--dim);margin-top:12px}
+.answer b{display:block;font-weight:700;color:var(--text-hi);margin-bottom:2px}
+.answer.ok b{color:var(--ok)}.answer.no b{color:var(--stop)}.answer.bad{border-color:var(--stop)}.answer.bad b{color:var(--stop)}
+.desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--rule-soft)}
+.desks div{background:var(--panel);padding:11px 13px;font-size:11.5px;color:var(--dim)}
+.desks b{display:block;font-weight:400;font-size:20px;color:var(--text-hi)}
+.desks div.has b{color:var(--copper-hi)}
+.log{margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--dim);line-height:1.6}
+.log li{padding:6px 14px;border-bottom:1px solid var(--rule-soft)}
+textarea{width:100%;min-height:92px;background:var(--well);border:1px solid var(--rule);color:var(--text-hi);font:inherit;padding:10px;resize:vertical;line-height:1.55}
+textarea:focus-visible,select:focus-visible{outline:2px solid var(--copper-hi);outline-offset:1px}
+select{background:var(--well);border:1px solid var(--rule);color:var(--text-hi);font:inherit;padding:8px}
+.scrollx{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px}
+th,td{text-align:left;padding:8px 14px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+th{font-weight:400;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+td.go{color:var(--ok)}td.hold{color:var(--model)}td.no{color:var(--dim)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-size:12px;margin:12px 0 0;color:var(--dim)}
+.facts dd{margin:0;color:var(--text-hi)}
+.share{height:8px;background:var(--well);border:1px solid var(--rule);margin-top:7px;max-width:320px}
+.share i{display:block;height:100%;background:var(--copper)}
+@media (max-width:560px){th,td{padding:8px 9px}}
+</style>
+<meta name="description" content="Interactive demo: cart emails with a reason for every skip, and an approval that clears when the wording or audience changes. Runs on invented data.">
+<link rel="canonical" href="https://doncox.ai/demos/08-marketing-suite.html">
+<meta name="theme-color" content="#07090c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doncox.ai/demos/08-marketing-suite.html">
+<meta property="og:title" content="Marketing suite | Donald Cox">
+<meta property="og:description" content="Interactive demo: cart emails with a reason for every skip, and an approval that clears when the wording or audience changes. Runs on invented data.">
+<meta property="og:site_name" content="Donald Cox">
+<meta property="og:image" content="https://doncox.ai/assets/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Donald Cox: I design and build the AI systems that run businesses.">
+<meta name="twitter:image" content="https://doncox.ai/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<main>
+<div class="wrap">
+
+  <div class="banner">Demonstration environment. Invented people, carts and products, and every limit on this page is a demo setting. No email is sent. It shows the approach behind a marketing suite in use at a manufacturer.</div>
+  <div class="mast"><h1>Northbeam <span>Precision</span> / Marketing suite</h1><button class="btn" id="reset">Reset</button></div>
+
+  <div class="split">
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">1. Who gets the abandoned cart email</span><span class="lab" id="goCount"></span></div>
+      <div class="pad"><label class="hint" for="maxIdle" style="display:inline-block;margin:0 8px 0 0">Skip carts older than</label><select id="maxIdle"><option value="24">24 hours</option><option value="48" selected>48 hours</option><option value="96">96 hours</option></select></div>
+      <div class="scrollx" tabindex="0" role="region" aria-label="Carts and why each one is in or out"><table><thead><tr><th>Shopper</th><th>Left in the cart</th><th>Decision</th></tr></thead><tbody id="carts"></tbody></table></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">2. A person approves it</span><span class="lab" id="apState"></span></div>
+      <div class="pad">
+        <label class="hint" for="words" style="display:block;margin-bottom:6px">The email</label>
+        <textarea id="words"></textarea>
+        <dl class="facts"><dt>Covers</dt><dd id="fCovers"></dd><dt>Most it can reach</dt><dd id="fCap"></dd><dt>Runs out</dt><dd id="fEnds"></dd></dl>
+        <div class="row" style="margin-top:12px"><button class="btn btn-p" id="approve">Approve</button><button class="btn" id="send">Run the send</button></div>
+        <div class="answer" id="result" aria-live="polite"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:14px">
+    <div class="panel-hd"><span class="lab">Break it</span><span class="lab" id="today"></span></div>
+    <div class="pad">
+      <p class="hint">Approve the email first, then try one of these and run the send.</p>
+      <div class="row" style="margin-bottom:12px"><button class="btn" id="brWords">Change a word after approval</button><button class="btn" id="brFlood">A bad import adds 14 carts</button><button class="btn" id="brTime">Skip ahead 61 days</button></div>
+      <label class="sw"><input type="checkbox" id="swKeep"><span class="track"></span><span class="txt">Let an old approval cover new wording</span></label>
+    </div>
+  </section>
+
+  <section class="panel" style="margin-top:14px">
+    <div class="panel-hd"><span class="lab">3. Product targeting, running without sending</span><span class="lab">emails sent from this panel: 0</span></div>
+    <div class="pad"><p class="hint" style="margin:0">Each person gets the one group their buying points to. Older purchases count for less, and nobody is placed on a weak pattern. Watching the picks for a while comes before trusting them with an email.</p></div>
+    <div id="picks"></div>
+  </section>
+
+  <details class="drawer"><summary>How this works</summary><div class="drawer-body"><div class="prose">
+    <p><b>Every skip has a reason.</b> A cart email goes only to a subscriber who left something in stock, hasn't bought since, and hasn't had one of these lately. The table shows why each person is in or out, so nobody has to take the system's word for it.</p>
+    <p><b>Some people are held back on purpose.</b> A small share who would have qualified get nothing. Comparing the two groups later shows whether the email caused a sale or only took credit for one.</p>
+    <p><b>An approval covers exactly what was read.</b> It is tied to the wording and the audience rule. Change either, and the approval is gone until a person reads it again. It also runs out, so nothing keeps sending for years on one old Yes.</p>
+    <p><b>A limit catches the bad day.</b> If far more people qualify than the approver saw, something upstream broke. The send stops and says so.</p>
+    <p><b>New programs run silently first.</b> The targeting panel makes its choices and sends nothing. That is how a rule earns trust.</p>
+    <p><b>What is real.</b> At the manufacturer, cart emails went live in December 2026. The welcome email is in test mode, and product targeting runs without sending. It is too early to say what any of it earned. This page uses invented people and demo settings throughout.</p>
+  </div></div></details>
+</div>
+</main>
+<script>
+"use strict";
+/* Marketing suite, demo. Invented people. Every limit is a demo setting. No randomness, so the test can assert outcomes. */
+const SET = { minIdle: 2, gapDays: 6, holdBelow: 15, capTimes: 2, approvalDays: 60, clear: 0.65, halfLife: 300 };
+const WORDS = "You left something behind. Your cart is saved, and everything in it is still in stock.";
+const CARTS = [
+  { who: "Avery P.", item: "Torque head, micro-adjust", idle: 5, sub: true, bought: false, last: null, stock: true, draw: 62 },
+  { who: "Blake R.", item: "Abrasive discs, two packs", idle: 9, sub: true, bought: false, last: null, stock: true, draw: 88 },
+  { who: "Casey L.", item: "Mounting kit", idle: 20, sub: true, bought: false, last: null, stock: true, draw: 7 },
+  { who: "Devon M.", item: "Guide rod, long", idle: 12, sub: false, bought: false, last: null, stock: true, draw: 40 },
+  { who: "Emery S.", item: "Alignment gauge", idle: 1, sub: true, bought: false, last: null, stock: true, draw: 55 },
+  { who: "Finley T.", item: "Torque head, standard", idle: 30, sub: true, bought: true, last: null, stock: true, draw: 71 },
+  { who: "Gray W.", item: "Abrasive discs, one pack", idle: 16, sub: true, bought: false, last: 3, stock: true, draw: 34 },
+  { who: "Harper K.", item: "Guide rod, 0.375 in", idle: 8, sub: true, bought: false, last: null, stock: false, draw: 90 },
+  { who: "Indigo V.", item: "Mounting kit", idle: 70, sub: true, bought: false, last: null, stock: true, draw: 66 }
+];
+const BUYERS = [
+  { who: "Jordan A.", lines: [["Abrasives", 90, 20], ["Abrasives", 60, 140], ["Guide rods", 40, 700]] },
+  { who: "Kit B.", lines: [["Guide rods", 50, 900], ["Torque heads", 55, 60], ["Torque heads", 45, 200]] },
+  { who: "Logan C.", lines: [["Abrasives", 50, 30], ["Gauges", 48, 45]] },
+  { who: "Marlow D.", lines: [] }
+];
+const STATE = { words: WORDS, maxIdle: 48, day: 0, extra: [], mailed: {}, approval: null, result: null };
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+function judge(c) {
+  if (!c.sub) return { k: "no", why: "Not a subscriber" };
+  if (c.bought) return { k: "no", why: "Bought it since" };
+  if (c.idle < SET.minIdle) return { k: "no", why: "Still shopping" };
+  if (c.idle > STATE.maxIdle) return { k: "no", why: "Cart is too old" };
+  if (STATE.mailed[c.who] !== undefined && STATE.day - STATE.mailed[c.who] < SET.gapDays) return { k: "no", why: "Just emailed" };
+  if (c.last !== null && c.last + STATE.day < SET.gapDays) return { k: "no", why: "Emailed " + (c.last + STATE.day) + " days ago" };
+  if (!c.stock) return { k: "no", why: "Out of stock" };
+  if (c.draw < SET.holdBelow) return { k: "hold", why: "Held back to compare" };
+  return { k: "go", why: "Send" };
+}
+function allCarts() { return CARTS.concat(STATE.extra); }
+function due() { return allCarts().filter(c => judge(c).k === "go"); }
+/* The approval is tied to this text. Any change to the words or the audience rule makes a different one. */
+function fingerprint() { return JSON.stringify([STATE.words.trim(), STATE.maxIdle, SET.minIdle, SET.gapDays, SET.holdBelow]); }
+function approve() {
+  const n = due().length;
+  if (!STATE.words.trim() || !n) { STATE.result = { bad: true, head: "Nothing to approve", text: n ? "The email is empty." : "Nobody qualifies right now." }; return false; }
+  STATE.approval = { print: fingerprint(), words: STATE.words, preview: n, cap: n * SET.capTimes, ends: STATE.day + SET.approvalDays };
+  STATE.result = { head: "Approved", text: "This wording, this audience, up to " + STATE.approval.cap + " people." }; return true;
+}
+function approvalState(keepOld) {
+  const a = STATE.approval;
+  if (!a) return "none";
+  if (STATE.day > a.ends) return "expired";
+  if (a.print !== fingerprint()) return keepOld ? "stale-allowed" : "changed";
+  return "good";
+}
+function send(keepOld) {
+  const s = approvalState(keepOld), who = due(), stop = (head, text) => { STATE.result = { bad: true, head: head, text: text }; return { sent: 0, why: head }; };
+  if (s === "none") return stop("Not sent", "Nobody has approved this email.");
+  if (s === "expired") return stop("Not sent", "The approval ran out. A person needs to read it again.");
+  if (s === "changed") return stop("Not sent", "The wording or the audience changed after it was approved, so the approval no longer counts.");
+  if (who.length > STATE.approval.cap) return stop("Not sent", who.length + " people qualify and the approval covers " + STATE.approval.cap + ". Something changed upstream, so a person should look.");
+  if (!who.length) return stop("Nothing to send", "Nobody qualifies right now.");
+  who.forEach(c => { STATE.mailed[c.who] = STATE.day; });
+  STATE.result = s === "stale-allowed" ? { bad: true, head: "Sent to " + who.length + ", with wording nobody approved", text: "The old approval covered different words or a different audience. This is the mistake the check exists to stop." }
+    : { head: "Sent to " + who.length + " in this demo", text: "Each one is now left alone for " + SET.gapDays + " days." };
+  return { sent: who.length, why: s };
+}
+function flood() { if (STATE.extra.length) return; for (let i = 1; i <= 14; i++) STATE.extra.push({ who: "Import " + i, item: "Unknown item", idle: 6, sub: true, bought: false, last: null, stock: true, draw: 50 }); }
+function skipDays(n) { STATE.day += n; }
+/* Each purchase loses half its weight every halfLife days. The top group must hold a clear share. */
+function place(b) {
+  const w = {}; let total = 0;
+  b.lines.forEach(l => { const x = l[1] * Math.pow(0.5, l[2] / SET.halfLife); w[l[0]] = (w[l[0]] || 0) + x; total += x; });
+  if (!total) return { group: null, share: 0, why: "No purchases to go on" };
+  const top = Object.keys(w).sort((a, z) => w[z] - w[a])[0], share = w[top] / total;
+  return share >= SET.clear ? { group: top, share: share, why: "Clear pattern" } : { group: null, share: share, why: "Too close to call, so nobody guesses" };
+}
+
+function draw() {
+  const keep = $("swKeep").checked, n = due().length, a = STATE.approval, s = approvalState(false);
+  $("goCount").textContent = n + " would get it"; $("today").textContent = "day " + (STATE.day + 1);
+  clear($("carts")); allCarts().forEach(c => { const j = judge(c), tr = el("tr"); tr.appendChild(el("td", "", c.who)); tr.appendChild(el("td", "", c.item)); tr.appendChild(el("td", j.k, j.why)); $("carts").appendChild(tr); });
+  if ($("words").value !== STATE.words) $("words").value = STATE.words;
+  $("maxIdle").value = String(STATE.maxIdle);
+  $("apState").textContent = { none: "not approved", good: "approved", changed: "approval cleared", expired: "approval ran out" }[s];
+  $("fCovers").textContent = s === "good" ? "this wording and this audience" : "nothing right now";
+  $("fCap").textContent = a && s === "good" ? a.cap + " people" : "nobody";
+  $("fEnds").textContent = a && s === "good" ? "in " + (a.ends - STATE.day) + " days" : "no approval to run out";
+  const r = STATE.result, box = $("result"); clear(box); box.className = "answer" + (r ? (r.bad ? " no" : " ok") : "");
+  box.appendChild(el("b", "", r ? r.head : "Nothing sent yet")); if (r) box.appendChild(el("span", "", r.text));
+  if (keep && s === "changed") box.appendChild(el("p", "", "The switch below is on, so the old approval would still be accepted."));
+  clear($("picks")); BUYERS.forEach(b => {
+    const p = place(b), d = el("div", "item"), bar = el("div", "share"), i = el("i"); i.style.width = Math.round(p.share * 100) + "%"; bar.appendChild(i);
+    d.appendChild(el("b", "", b.who + ": " + (p.group || "no group"))); d.appendChild(el("p", "", p.why + (p.share ? ". Strongest group holds " + Math.round(p.share * 100) + "% of the weight." : "."))); d.appendChild(bar); $("picks").appendChild(d);
+  });
+}
+function resetAll() { STATE.words = WORDS; STATE.maxIdle = 48; STATE.day = 0; STATE.extra = []; STATE.mailed = {}; STATE.approval = null; STATE.result = null; $("swKeep").checked = false; }
+$("words").addEventListener("input", () => { STATE.words = $("words").value; draw(); });
+$("maxIdle").addEventListener("change", () => { STATE.maxIdle = +$("maxIdle").value; draw(); });
+$("approve").addEventListener("click", () => { approve(); draw(); });
+$("send").addEventListener("click", () => { send($("swKeep").checked); draw(); });
+$("brWords").addEventListener("click", () => { STATE.words = STATE.words.trim() + " Order today for half off."; STATE.result = null; draw(); });
+$("brFlood").addEventListener("click", () => { flood(); STATE.result = null; draw(); });
+$("brTime").addEventListener("click", () => { skipDays(61); STATE.result = null; draw(); });
+$("swKeep").addEventListener("change", draw);
+$("reset").addEventListener("click", () => { resetAll(); draw(); });
+draw();
+</script>
+<footer style="padding:18px 14px;font:13px/1.5 system-ui,sans-serif;color:#9aa4af;background:#07090c">Made-up data. <a href="/" style="color:#7cc8ff">Donald Cox</a> · <a href="/donald-cox-resume.pdf" style="color:#7cc8ff" target="_blank" rel="noopener">Resume</a> · <a href="mailto:don@doncox.ai" style="color:#7cc8ff">don@doncox.ai</a> · <a href="/privacy/" style="color:#7cc8ff">Privacy</a> · <a href="/terms/" style="color:#7cc8ff">Terms</a></footer>
+</body>
+</html>

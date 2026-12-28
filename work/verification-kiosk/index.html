@@ -27,7 +27,7 @@
 </head>
 <body class="page">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap"><a class="name" href="/">Donald Cox</a><nav aria-label="Main"><a href="/#systems">Systems</a><a href="/#detail">Results</a><a href="/#ship">How I ship</a><a href="/#demos">Demos</a><a href="/donald-cox-resume.pdf">Resume</a><a href="/#contact">Contact</a></nav></div></header>
+<header class="top"><div class="wrap"><a class="name" href="/">Donald Cox</a><nav aria-label="Main"><a href="/#systems">Systems</a><a href="/#detail">Results</a><a href="/#ship">How I ship</a><a href="/#demos">Demos</a><a href="/donald-cox-resume.pdf" target="_blank" rel="noopener">Resume</a><a href="/#contact">Contact</a></nav></div></header>
 <nav aria-label="Breadcrumb" class="wrap crumb"><a href="/">Donald Cox</a> / <a href="/work/operations-platform/">Five systems, one shop floor</a></nav>
 <main id="main" class="wrap study">
 <h1>Shipping verification kiosk</h1>
@@ -82,7 +82,7 @@
 <p><span data-claim="K-twocand">Two</span> different candidates caused the same false hold about <span data-claim="K-twofalse">9 times in 10</span>, so I tested the rig itself: the live prompt on both arms, with only a code comment added to one. Requests matched byte for byte on <span data-claim="K-aa-pairs">8 of 8</span>, the arms came out about even, and the rejections stood. It cost <span data-claim="K-aa">$3.47</span>.</p>
 <p>Engine changes replay against up to <span data-claim="K-replay">2,830</span> stored final decisions. That layer compares old code with new and nothing else.</p>
 
-<h2>Problems it surfaced, and what I did about them</h2>
+<h2>Problems it surfaced and what I did about them</h2>
 <p>Measuring frame age found a quiet evidence bug on one station: old frames queued behind a network camera, so a photo could show the table up to <span data-claim="K-ghost">7.7 s</span> before the press. On the bench the old reader took <span data-claim="K-frames-old">68 of 300</span> frames and the new one took <span data-claim="K-frames-new">300 of 300</span>. Each capture now waits for a newer frame, and after <span data-claim="K-wait">2 seconds</span> it reports a camera fault.</p>
 <p><span data-claim="K-escapes">At least four</span> wrong shipments got through before the watcher existed, three of them after the pipeline had correctly named the problem. That is why a watcher now looks for exactly that pattern. Separately, <span data-claim="K-falsehold">7 of 16</span> overrides overrode a hold, and the 3 of those 7 checked from photos all had correct goods. That led me to trace each false-hold class.</p>
 <p>A station lock failed a real keystroke test, and I rolled it back on both stations the same night, with the page dark for about <span data-claim="K-lock-dark">2 minutes</span> after hours. A release kit that rolled back a healthy service, after <span data-claim="K-kit-31">31 seconds</span> of startup against a <span data-claim="K-kit-30">30-second</span> wait, now waits longer.</p>
@@ -100,8 +100,8 @@
 
 <h2>My role</h2>
 <p>I designed this system and I own it. I decided what the model may and may not decide, defined the gates before each run, read the failures, and made the release calls. I direct Claude Code agents to write much of the code and run the replays and reviews inside guard rails I set, and I measure drift with replays and live watchers. Ask me why any part works the way it does.</p>
-<p class="demo-link"><a href="/demos/04-verification-kiosk.html">Run the kiosk demo</a> on made-up orders.</p>
+<p class="demo-link"><a href="/demos/04-verification-kiosk.html" target="_blank" rel="noopener">Run the kiosk demo</a> on made-up orders.</p>
 </main>
-<footer class="site-foot"><div class="wrap"><p>Donald Cox</p><p class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/Donald-Cox" rel="noopener">GitHub</a></p></div></footer>
+<footer class="site-foot"><div class="wrap"><p>Donald Cox</p><p class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="https://github.com/Donald-Cox" target="_blank" rel="noopener">GitHub</a></p></div></footer>
 </body>
 </html>

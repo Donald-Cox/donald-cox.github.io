@@ -6,7 +6,7 @@
 <title>Operations watcher | Donald Cox</title>
 <style>
 /* ==== NB SHARED TOKENS v1 ====================================================
-   Keep this block byte-identical across all five demo files. If it changes,
+   Keep this block byte-identical across every demo file. If it changes,
    run demos/sync-shared.py so every demo stays in step.
    ========================================================================== */
 :root{
@@ -376,13 +376,13 @@ const RULES = [
     sev:"concern",
     why:"Written after an order cleared at exactly its floor while a near-identical sibling part existed one character away in the catalog. Confidence at the floor is 23 percent of traffic and harmless on its own. It is only meaningful when a look-alike sibling exists, which is what this rule tests.",
     triage:"The margin is zero and a sibling part exists. Confidence alone cannot separate these two. Physically check the part before release rather than reasoning about the score.",
-    test: e => e.verdict === "PASS" && e.conf === e.floor && !!e.sibling },
+    test: e => e.verdict === "PASS" && e.conf === e.floor && Boolean(e.sibling) },
 
   { id:"named_contradiction_discarded", label:"Discrepancy named, then passed anyway",
     sev:"concern",
     why:"Written after three confirmed wrong shipments. In every one of them the pipeline detected and correctly described the discrepancy, a non-blocking retake let it through, and nothing downstream ever asked whether the flag had been resolved or merely dismissed. This is the rule the whole system exists for.",
     triage:"The system said something was wrong, in words, and the order shipped. Read the retake note before anything else. This is the exact shape of those three wrong shipments.",
-    test: e => e.verdict === "PASS" && !!e.retakeNamedDiscrepancy },
+    test: e => e.verdict === "PASS" && Boolean(e.retakeNamedDiscrepancy) },
 
   { id:"category_floor_inert", label:"High risk category cleared below its intended floor",
     sev:"concern",
@@ -465,7 +465,7 @@ function evaluate(fresh, nowMinutes){
   fresh.forEach(e=>{
     RULES.forEach(r=>{
       let hit = false;
-      try { hit = !!r.test(e); } catch(err){ hit = false; }
+      try { hit = Boolean(r.test(e)); } catch(err){ hit = false; }
       if(hit) out.push({ key:r.id + ":" + e.id, rule:r, exec:e, at:nowMinutes, kind:"exec" });
     });
   });
@@ -714,6 +714,6 @@ resetAll();
 setInterval(tick, 1000);
 tick();
 </script>
-<footer style="padding:18px 14px;font:13px/1.5 system-ui,sans-serif;color:#9aa4af;background:#07090c">Made-up data. <a href="/" style="color:#7cc8ff">Donald Cox</a> · <a href="/donald-cox-resume.pdf" style="color:#7cc8ff">Resume</a> · <a href="mailto:don@doncox.ai" style="color:#7cc8ff">don@doncox.ai</a> · <a href="/privacy/" style="color:#7cc8ff">Privacy</a> · <a href="/terms/" style="color:#7cc8ff">Terms</a></footer>
+<footer style="padding:18px 14px;font:13px/1.5 system-ui,sans-serif;color:#9aa4af;background:#07090c">Made-up data. <a href="/" style="color:#7cc8ff">Donald Cox</a> · <a href="/donald-cox-resume.pdf" style="color:#7cc8ff" target="_blank" rel="noopener">Resume</a> · <a href="mailto:don@doncox.ai" style="color:#7cc8ff">don@doncox.ai</a> · <a href="/privacy/" style="color:#7cc8ff">Privacy</a> · <a href="/terms/" style="color:#7cc8ff">Terms</a></footer>
 </body>
 </html>

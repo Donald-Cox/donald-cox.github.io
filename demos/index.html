@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Five production systems | Donald Cox</title>
+<title>Eight production demos | Donald Cox</title>
 <style>
 /* ==== NB SHARED TOKENS v1 ====================================================
-   Keep this block byte-identical across all five demo files. If it changes,
+   Keep this block byte-identical across every demo file. If it changes,
    run demos/sync-shared.py so every demo stays in step.
    ========================================================================== */
 :root{
@@ -145,13 +145,13 @@ details.drawer > summary:hover{color:var(--text)}
 .rules div b{display:block;color:var(--text);font-weight:400;margin-bottom:2px}
 .foot{margin-top:30px;padding-top:16px;border-top:1px solid var(--rule);font-size:11px;color:var(--dimmer);line-height:1.8}
 </style>
-<meta name="description" content="Interactive browser demos of five production systems from one shop floor: intake, inventory sync, production ledger, shipping verification and an operations watcher. All on invented data.">
+<meta name="description" content="Interactive browser demos of eight systems from one manufacturer, from the receiving dock to the service desk and the marketing suite. All on invented data.">
 <link rel="canonical" href="https://doncox.ai/demos/">
 <meta name="theme-color" content="#07090c">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://doncox.ai/demos/">
-<meta property="og:title" content="Five production systems | Donald Cox">
-<meta property="og:description" content="Interactive browser demos of five production systems from one shop floor: intake, inventory sync, production ledger, shipping verification and an operations watcher. All on invented data.">
+<meta property="og:title" content="Eight production demos | Donald Cox">
+<meta property="og:description" content="Interactive browser demos of eight systems from one manufacturer, from the receiving dock to the service desk and the marketing suite. All on invented data.">
 <meta property="og:site_name" content="Donald Cox">
 <meta property="og:image" content="https://doncox.ai/assets/og.jpg">
 <meta property="og:image:width" content="2400">
@@ -168,14 +168,15 @@ details.drawer > summary:hover{color:var(--text)}
 <div class="wrap">
 
   <div class="hero">
-    <h1>Five production systems<span>one shop floor</span></h1>
+    <h1>Eight production demos<span>one company</span></h1>
     <p class="lede">
       Goods come in through the first one, get counted and routed by the second, get manufactured
       and booked by the third, get verified on the way out by the fourth, and the fifth watches the
-      other four and says something when they quietly go wrong.
+      other four and says something when they quietly go wrong. The last three show the platform that
+      brings the departments together, its service desk and its marketing suite.
     </p>
     <p class="sub">
-      Every demo below is interactive and runs on invented data. The company is not named. Four of them have a switch that lets you break the process on purpose and watch the system refuse to be fooled. The ledger lets you work a batch from rack to receipt.
+      Every demo below is interactive and runs on invented data. The company is not named. Most of them let you break the process on purpose and see what the safeguard was for. The ledger lets you work a batch from rack to receipt.
     </p>
   </div>
 
@@ -190,15 +191,15 @@ details.drawer > summary:hover{color:var(--text)}
   </div>
 
   <div class="grid">
-    <a class="card" href="01-intake.html">
+    <a class="card" href="01-intake.html" target="_blank" rel="noopener">
       <span class="n num">01</span>
-      <h2>Dock to storefront intake</h2>
-      <p class="what">Photograph a pallet. Get a lot-traced listing and a booked receipt, without anyone typing a part number.</p>
+      <h2>Loading dock intake</h2>
+      <p class="what">Photograph a pallet. Get a lot-traced listing and a posted receipt, without anyone typing a part number.</p>
       <span class="stat">By my own count, three people down to one on a phone, about an hour of combined work per pallet, estimated. On the reference intake a human re-read every label and matched the machine lot for lot across 180,000 units.</span>
       <span class="try"><b>break it</b>Swap one photograph for a blank page and watch approval refuse to proceed.</span>
     </a>
 
-    <a class="card" href="02-inventory-sync.html">
+    <a class="card" href="02-inventory-sync.html" target="_blank" rel="noopener">
       <span class="n num">02</span>
       <h2>Daily inventory sync</h2>
       <p class="what">The production plan, correct three times a day, with nobody exporting anything.</p>
@@ -206,15 +207,15 @@ details.drawer > summary:hover{color:var(--text)}
       <span class="try"><b>break it</b>Turn the legacy rule back on and watch your own reassignment get quietly reverted.</span>
     </a>
 
-    <a class="card" href="03-production-ledger.html">
+    <a class="card" href="03-production-ledger.html" target="_blank" rel="noopener">
       <span class="n num">03</span>
-      <h2>Rack to receipt ledger</h2>
+      <h2>Rack-to-receipt production ledger</h2>
       <p class="what">A stock rack that was in no system at all, turned into a full production lifecycle with printed travelers and labels.</p>
       <span class="stat">While designing it, I found 101 units of demand on the wrong work station. Nobody had done anything wrong. Nothing had been watching.</span>
       <span class="try"><b>try it</b>Cut a batch, print a label, scan the barcode with your phone.</span>
     </a>
 
-    <a class="card" href="04-verification-kiosk.html">
+    <a class="card" href="04-verification-kiosk.html" target="_blank" rel="noopener">
       <span class="n num">04</span>
       <h2>Shipping verification kiosk</h2>
       <p class="what">Every outbound order photographed, counted without the expected quantity, and checked against the order by code rather than by confidence alone.</p>
@@ -222,12 +223,36 @@ details.drawer > summary:hover{color:var(--text)}
       <span class="try"><b>break it</b>Choose the variant trap and ship the wrong variant, watch the check stop it, then turn the check off and watch the name match pass it.</span>
     </a>
 
-    <a class="card" href="05-watchtower.html">
+    <a class="card" href="05-watchtower.html" target="_blank" rel="noopener">
       <span class="n num">05</span>
       <h2>Operations watcher</h2>
       <p class="what">It watches for the failure that leaves the dashboard green: the system said something was wrong, and nobody stopped.</p>
       <span class="stat">Scans every five minutes in working hours for known failure classes. Its dark-station rule was written after a machine sat powered off for a weekend.</span>
       <span class="try"><b>break it</b>Simulate a station going dark and watch a normal dashboard stay green.</span>
+    </a>
+
+    <a class="card" href="06-company-platform.html" target="_blank" rel="noopener">
+      <span class="n num">06</span>
+      <h2>Company platform</h2>
+      <p class="what">One place for every department. An event is recorded once, and each desk that needs it sees it.</p>
+      <span class="stat">The five systems above are being brought into it, along with the service desk, marketing, reports and team messages.</span>
+      <span class="try"><b>break it</b>Stop checking permissions on the server and watch a machinist open customer invoices.</span>
+    </a>
+
+    <a class="card" href="07-service-desk.html" target="_blank" rel="noopener">
+      <span class="n num">07</span>
+      <h2>Service desk</h2>
+      <p class="what">A customer checks in on a counter tablet, and the job is tracked until it is picked up.</p>
+      <span class="stat">A photo of an ID fills in the name and address. A job links to a customer by itself only on one sure match.</span>
+      <span class="try"><b>break it</b>Link on the name alone and attach a job to the wrong customer.</span>
+    </a>
+
+    <a class="card" href="08-marketing-suite.html" target="_blank" rel="noopener">
+      <span class="n num">08</span>
+      <h2>Marketing suite</h2>
+      <p class="what">Decides who should get an email, says why, and sends nothing a person has not approved.</p>
+      <span class="stat">Cart emails went live in December 2026. Product targeting still runs without sending.</span>
+      <span class="try"><b>break it</b>Change one word after approval and watch the send refuse.</span>
     </a>
   </div>
 
@@ -250,6 +275,6 @@ details.drawer > summary:hover{color:var(--text)}
   </div>
 </div>
 </main>
-<footer style="padding:18px 14px;font:13px/1.5 system-ui,sans-serif;color:#9aa4af;background:#07090c">Made-up data. <a href="/" style="color:#7cc8ff">Donald Cox</a> · <a href="/donald-cox-resume.pdf" style="color:#7cc8ff">Resume</a> · <a href="mailto:don@doncox.ai" style="color:#7cc8ff">don@doncox.ai</a> · <a href="/privacy/" style="color:#7cc8ff">Privacy</a> · <a href="/terms/" style="color:#7cc8ff">Terms</a></footer>
+<footer style="padding:18px 14px;font:13px/1.5 system-ui,sans-serif;color:#9aa4af;background:#07090c">Made-up data. <a href="/" style="color:#7cc8ff">Donald Cox</a> · <a href="/donald-cox-resume.pdf" style="color:#7cc8ff" target="_blank" rel="noopener">Resume</a> · <a href="mailto:don@doncox.ai" style="color:#7cc8ff">don@doncox.ai</a> · <a href="/privacy/" style="color:#7cc8ff">Privacy</a> · <a href="/terms/" style="color:#7cc8ff">Terms</a></footer>
 </body>
 </html>

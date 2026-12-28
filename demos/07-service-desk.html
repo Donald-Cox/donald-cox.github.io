@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service desk | Donald Cox</title>
+<style>
+/* ==== NB SHARED TOKENS v1 ====================================================
+   Keep this block byte-identical across every demo file. If it changes,
+   run demos/sync-shared.py so every demo stays in step.
+   ========================================================================== */
+:root{
+  --ink:#0d1014;
+  --panel:#141920;
+  --panel-2:#1a212a;
+  --well:#0a0d11;
+  --rule:#28323d;
+  --rule-soft:#1f2731;
+  --text:#d5dde5;
+  --text-hi:#f2f6fa;
+  --dim:#8f9ba8;
+  --dimmer:#7f8b98;
+  --copper:#c9773c;
+  --copper-hi:#e69a55;
+  --copper-dim:#7a4823;
+  --ok:#6f9b6a;
+  --warn:#c2a03c;
+  --stop:#de6653;
+  --model:#7196b8;
+  --code:#c9773c;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,"Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --t-fast:120ms cubic-bezier(.2,0,0,1);
+  --t-mech:260ms cubic-bezier(.33,0,.15,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--ink);
+  color:var(--text);
+  font-family:var(--mono);
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background-image:
+    repeating-linear-gradient(0deg,rgba(255,255,255,.014) 0 1px,transparent 1px 3px),
+    radial-gradient(120% 80% at 50% -10%,rgba(201,119,60,.07),transparent 60%);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 18px 64px}
+.lab{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.num{font-variant-numeric:tabular-nums}
+.prose{font-family:var(--serif);font-size:15.5px;line-height:1.62;color:var(--text)}
+.prose p{margin:0 0 .85em}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{
+  font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;
+  padding:9px 16px;border:1px solid var(--rule);background:var(--panel-2);color:var(--text);
+  transition:border-color var(--t-fast),background var(--t-fast),color var(--t-fast);
+}
+.btn:hover:not(:disabled){border-color:var(--copper);color:var(--text-hi)}
+.btn:focus-visible{outline:2px solid var(--copper-hi);outline-offset:2px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn-p{background:var(--copper);border-color:var(--copper);color:#160d06;font-weight:700}
+.btn-p:hover:not(:disabled){background:var(--copper-hi);border-color:var(--copper-hi);color:#160d06}
+.panel{background:var(--panel);border:1px solid var(--rule-soft)}
+.panel-hd{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:9px 14px;border-bottom:1px solid var(--rule-soft);background:var(--panel-2);
+}
+.rule{height:1px;background:var(--rule-soft);border:0;margin:0}
+.sw{display:inline-flex;align-items:center;gap:9px;cursor:pointer;user-select:none}
+.sw input{position:absolute;opacity:0;width:0;height:0}
+.sw .track{
+  width:34px;height:16px;background:var(--well);border:1px solid var(--rule);
+  position:relative;flex:none;transition:border-color var(--t-fast),background var(--t-fast);
+}
+.sw .track::after{
+  content:"";position:absolute;top:1px;left:1px;width:12px;height:12px;background:var(--dimmer);
+  transition:transform var(--t-mech),background var(--t-mech);
+}
+.sw input:checked + .track{border-color:var(--copper-dim);background:#1b120a}
+.sw input:checked + .track::after{transform:translateX(16px);background:var(--copper)}
+.sw input:focus-visible + .track{outline:2px solid var(--copper-hi);outline-offset:2px}
+.sw .txt{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.sw input:checked ~ .txt{color:var(--text)}
+.banner{
+  border:1px solid var(--rule-soft);border-left:2px solid var(--copper-dim);
+  background:linear-gradient(90deg,rgba(201,119,60,.06),transparent 60%);
+  padding:9px 14px;font-size:11.5px;color:var(--dim);margin-bottom:14px;line-height:1.6;
+}
+details.drawer{border:1px solid var(--rule-soft);background:var(--panel);margin-top:18px}
+details.drawer > summary{
+  padding:11px 14px;cursor:pointer;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--dim);list-style:none;display:flex;align-items:center;gap:10px;
+}
+details.drawer > summary::-webkit-details-marker{display:none}
+details.drawer > summary::before{content:"+";color:var(--copper);font-weight:700}
+details.drawer[open] > summary::before{content:"-"}
+details.drawer > summary:hover{color:var(--text)}
+.drawer-body{padding:4px 18px 20px;border-top:1px solid var(--rule-soft)}
+@media (max-width:720px){ .wrap{padding:14px 12px 48px} }
+/* ==== END NB SHARED TOKENS ================================================ */
+
+.mast{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:1px solid var(--rule);padding-bottom:10px;margin-bottom:14px}
+.mast h1{font-size:15px;letter-spacing:.2em;text-transform:uppercase;margin:0;font-weight:700;color:var(--text-hi)}
+.mast h1 span{color:var(--copper)}
+.stack{display:grid;gap:14px}
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}
+@media (max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.pad{padding:12px 14px}
+.hint{font-size:12px;color:var(--dim);line-height:1.65;margin:0 0 10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.btn.on{border-color:var(--copper);color:var(--text-hi);background:#1b120a}
+.tabs{display:flex;flex-wrap:wrap;gap:1px;background:var(--rule-soft);border-bottom:1px solid var(--rule-soft)}
+.tabs span{background:var(--panel);padding:8px 12px;font-size:11.5px;color:var(--text)}
+.item{padding:11px 14px;border-bottom:1px solid var(--rule-soft)}
+.item:last-child{border-bottom:0}
+.item b{font-weight:400;color:var(--text-hi);display:block}
+.item p{margin:4px 0 0;font-size:12px;color:var(--dim);line-height:1.55}
+.item .btn{margin-top:9px}
+.tag{display:inline-block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--rule);color:var(--dim);padding:1px 7px;margin-bottom:6px}
+.tag.act{border-color:var(--copper);color:var(--copper-hi)}
+.empty{padding:22px 14px;font-size:12px;color:var(--dim);line-height:1.7}
+.answer{border:1px solid var(--rule);background:var(--well);padding:11px 13px;font-size:12px;line-height:1.6;color:var(--dim);margin-top:12px}
+.answer b{display:block;font-weight:700;color:var(--text-hi);margin-bottom:2px}
+.answer.ok b{color:var(--ok)}.answer.no b{color:var(--stop)}.answer.bad{border-color:var(--stop)}.answer.bad b{color:var(--stop)}
+.desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1px;background:var(--rule-soft)}
+.desks div{background:var(--panel);padding:11px 13px;font-size:11.5px;color:var(--dim)}
+.desks b{display:block;font-weight:400;font-size:20px;color:var(--text-hi)}
+.desks div.has b{color:var(--copper-hi)}
+.log{margin:0;padding:0;list-style:none;font-size:11.5px;color:var(--dim);line-height:1.6}
+.log li{padding:6px 14px;border-bottom:1px solid var(--rule-soft)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px 14px}
+@media (max-width:560px){.two{grid-template-columns:minmax(0,1fr)}}
+.field span{display:block;font-size:11px;color:var(--dim);margin-bottom:3px}
+.field input{width:100%;background:var(--well);border:1px solid var(--rule);color:var(--text-hi);font:inherit;padding:9px 10px}
+.field input:focus-visible{outline:2px solid var(--copper-hi);outline-offset:1px}
+.steps{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+.steps span{font-size:11px;padding:3px 8px;border:1px solid var(--rule);color:var(--dim)}
+.steps span.on{border-color:var(--copper);color:var(--text-hi)}
+.item .row{margin-top:2px}
+.warnline{color:var(--warn)!important}
+.badline{color:var(--stop)!important}
+.count{display:inline-block;min-width:20px;text-align:center;background:var(--stop);color:#160d06;font-weight:700;padding:0 6px}
+.count.zero{background:var(--rule);color:var(--text)}
+</style>
+<meta name="description" content="Interactive demo: a counter tablet starts a repair job, one sure match links the customer, and a person settles the rest. Runs on invented data.">
+<link rel="canonical" href="https://doncox.ai/demos/07-service-desk.html">
+<meta name="theme-color" content="#07090c">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doncox.ai/demos/07-service-desk.html">
+<meta property="og:title" content="Service desk | Donald Cox">
+<meta property="og:description" content="Interactive demo: a counter tablet starts a repair job, one sure match links the customer, and a person settles the rest. Runs on invented data.">
+<meta property="og:site_name" content="Donald Cox">
+<meta property="og:image" content="https://doncox.ai/assets/og.jpg">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Donald Cox: I design and build the AI systems that run businesses.">
+<meta name="twitter:image" content="https://doncox.ai/assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<main>
+<div class="wrap">
+
+  <div class="banner">Demonstration environment. Invented customers, jobs and ID cards, and a scripted reader in place of a live AI call. It shows the approach behind a service desk in use at a manufacturer.</div>
+  <div class="mast"><h1>Northbeam <span>Precision</span> / Service desk</h1><button class="btn" id="reset">Reset</button></div>
+
+  <div class="split">
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">Counter tablet</span><span class="lab">what the customer uses</span></div>
+      <div class="pad">
+        <p class="hint">1. Photograph an ID. The reader returns a name and address and nothing else on the card.</p>
+        <div class="row" id="cards"></div>
+        <div class="answer" id="readNote" aria-live="polite"></div>
+        <p class="hint" style="margin-top:14px">2. Check the details, and fix anything that is wrong.</p>
+        <div class="two">
+          <label class="field"><span>Name</span><input id="fName" autocomplete="off"></label>
+          <label class="field"><span>Street</span><input id="fStreet" autocomplete="off"></label>
+        </div>
+        <p class="hint" style="margin-top:14px">3. What are you leaving with us?</p>
+        <div class="row" id="works"></div>
+        <div class="row" style="margin-top:14px"><button class="btn btn-p" id="checkin">Check in</button></div>
+        <div class="answer" id="tabletNote" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-hd"><span class="lab">Break it</span></div>
+      <div class="pad">
+        <label class="sw"><input type="checkbox" id="swGuess"><span class="track"></span><span class="txt">Link customers on the name alone</span></label>
+        <p class="hint" style="margin:10px 0 14px">Turn this on, then check in Sam Ortega. Two customers share that name.</p>
+        <p class="lab" style="margin:0 0 8px">Ask the server from the tablet</p>
+        <p class="hint">The tablet sits on a public counter, so it can start a job and do nothing else.</p>
+        <div class="row"><button class="btn" id="tryList">List every job</button><button class="btn" id="tryOpen">Open a customer's record</button></div>
+        <div class="answer" id="tryNote" aria-live="polite"><b>Nothing asked yet</b></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="panel" style="margin-top:14px">
+    <div class="panel-hd"><span class="lab">Service desk</span><span class="lab">jobs waiting on parts <span class="count num" id="partCount">0</span></span></div>
+    <div id="jobs"></div>
+  </section>
+
+  <details class="drawer"><summary>How this works</summary><div class="drawer-body"><div class="prose">
+    <p><b>The customer starts the job.</b> A tablet on the counter asks a few short questions, one at a time. A photo of an ID fills in the name and address, so nobody spells a street out loud across a counter. If the photo can't be read, the customer types it.</p>
+    <p><b>The reader returns only what the job needs.</b> It is told to give back a name and an address. The card number and birth date are never asked for or returned.</p>
+    <p><b>One sure match, or a person decides.</b> A job links to an existing customer only when the name and the street both match exactly one record. Two matches or none, and a person picks. Attaching a job to the wrong customer is worse than asking a question.</p>
+    <p><b>The job sheet prints once.</b> Approving a job prints its sheet. Pressing Approve again does not print a second one, because two sheets for one job is how work gets done twice. In this demo, a later change marks the old sheet out of date and someone chooses to print again.</p>
+    <p><b>Parts hold the job.</b> In this demo, a job can't be marked ready while it is waiting on a part. The red number counts jobs, not parts, because a job is what a customer is waiting for.</p>
+    <p><b>What is real.</b> The production version handles check-in and tracking today. Building the invoice from the job and emailing the customer are built and not in regular use yet, so they are left out here. This page uses invented people, items and cards, and the reading step is scripted.</p>
+  </div></div></details>
+</div>
+</main>
+<script>
+"use strict";
+/* Service desk, demo. Invented people. The ID reader is scripted, so the test can assert outcomes. */
+const CUSTOMERS = [
+  { id: "C-201", name: "Dana Whitlock", street: "14 Alder Court" },
+  { id: "C-202", name: "Sam Ortega", street: "9 Mill Lane" },
+  { id: "C-203", name: "Sam Ortega", street: "230 Harbor Road" },
+  { id: "C-204", name: "Lee Marsh", street: "5 Quarry Street" },
+  { id: "C-205", name: "Lee Marsh", street: "5 Quarry Street" }
+];
+const CARDS = [
+  { id: "dana", label: "Dana Whitlock", read: { name: "Dana Whitlock", street: "14 Alder Court" } },
+  { id: "sam", label: "Sam Ortega", read: { name: "Sam Ortega", street: "230 Harbor Road" } },
+  { id: "lee", label: "Lee Marsh, father and son", read: { name: "Lee Marsh", street: "5 Quarry Street" } },
+  { id: "riley", label: "Riley Chen, new here", read: { name: "Riley Chen", street: "71 Orchard Way" } },
+  { id: "blur", label: "A blurry photo", read: null }
+];
+const WORK = [
+  { id: "calibrate", label: "Torque head, recalibrate", part: null },
+  { id: "rod", label: "Guide rod, replace", part: "Guide rod, 0.375 in" },
+  { id: "gauge", label: "Alignment gauge, repair", part: "Gauge spring" }
+];
+const STAGES = ["Checked in", "In the shop", "Ready", "Picked up"];
+const TABLET_CAN = ["job.create"];
+const STATE = { jobs: [], next: 101, card: null, work: "calibrate", form: { name: "", street: "" }, readNote: null, tabletNote: null, tryNote: null };
+const $ = id => document.getElementById(id);
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+const norm = s => String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+function photograph(cardId) {
+  const c = CARDS.find(x => x.id === cardId); STATE.card = cardId;
+  if (!c.read) { STATE.form = { name: "", street: "" }; STATE.readNote = { bad: true, head: "Could not read that photo", text: "Nothing was guessed. Take it again, or type the details below." }; return null; }
+  STATE.form = { name: c.read.name, street: c.read.street };
+  STATE.readNote = { head: "Name and address filled in", text: "Card number and birth date were not returned." };
+  return c.read;
+}
+/* Exactly one record with the same name and the same street links by itself. Anything else waits for a person. */
+function matchCustomer(name, street, nameOnly) {
+  const same = CUSTOMERS.filter(c => norm(c.name) === norm(name));
+  if (nameOnly) return same.length ? { state: "linked", id: same[0].id, guessed: same[0].street !== street || same.length > 1 } : { state: "new", options: [] };
+  const sure = same.filter(c => norm(c.street) === norm(street));
+  if (sure.length === 1) return { state: "linked", id: sure[0].id, guessed: false };
+  return { state: same.length ? "ask" : "new", options: same.map(c => c.id) };
+}
+function server(who, action) {
+  if (who === "tablet" && TABLET_CAN.indexOf(action) < 0) return { ok: false, text: "The tablet's sign-in can start a job and nothing else. No record was sent back." };
+  return { ok: true };
+}
+function checkIn(nameOnly) {
+  const f = STATE.form;
+  if (!norm(f.name) || !norm(f.street)) { STATE.tabletNote = { bad: true, head: "Name and street are needed", text: "The job was not started." }; return null; }
+  if (!server("tablet", "job.create").ok) return null;
+  const w = WORK.find(x => x.id === STATE.work), m = matchCustomer(f.name, f.street, nameOnly);
+  const j = { no: "SD-" + STATE.next++, name: f.name.trim(), street: f.street.trim(), work: w.label, match: m, customer: m.state === "linked" ? m.id : null,
+              stage: 0, approved: false, sheets: 0, stale: false, part: w.part ? { name: w.part, here: false } : null, note: "" };
+  STATE.jobs.unshift(j); STATE.tabletNote = { head: "Thank you. Your job is " + j.no + ".", text: "The service desk has it now." };
+  STATE.form = { name: "", street: "" }; STATE.card = null; STATE.readNote = null; return j;
+}
+function choose(j, id) { j.customer = id; j.match = { state: "linked", id: id, guessed: false, byPerson: true }; j.note = ""; }
+function approve(j) {
+  if (!j.customer) { j.note = "Choose the customer first."; return false; }
+  if (j.approved) { j.note = "Already approved. No second sheet was printed."; return false; }
+  j.approved = true; j.sheets++; j.note = "Approved. The job sheet printed by itself."; return true;
+}
+function change(j) { j.work = j.work.indexOf(", rush") < 0 ? j.work + ", rush" : j.work.replace(", rush", ""); if (j.sheets) { j.stale = true; j.note = "The printed sheet is out of date."; } }
+function reprint(j) { if (!j.stale) return false; j.sheets++; j.stale = false; j.note = "Printed again because someone asked for it."; return true; }
+function partArrived(j) { if (j.part) { j.part.here = true; j.note = "The part is here."; } }
+function advance(j) {
+  if (j.stage >= STAGES.length - 1) return false;
+  if (!j.approved) { j.note = "Approve the job first."; return false; }
+  if (j.stage === 1 && j.part && !j.part.here) { j.note = "Not ready. It is still waiting on a part."; return false; }
+  j.stage++; j.note = ""; return true;
+}
+function jobsWaiting() { return STATE.jobs.filter(j => j.part && !j.part.here && j.stage < 2).length; }
+
+function note(box, n, idle) {
+  clear(box); box.className = "answer" + (n ? (n.bad ? " no" : " ok") : "");
+  box.appendChild(el("b", "", n ? n.head : idle)); if (n) box.appendChild(el("span", "", n.text));
+}
+function act(row, label, fn, primary) { const b = el("button", "btn" + (primary ? " btn-p" : ""), label); b.addEventListener("click", () => { fn(); draw(); }); row.appendChild(b); }
+function street(id) { return CUSTOMERS.find(c => c.id === id); }
+function draw() {
+  clear($("cards")); CARDS.forEach(c => { const b = el("button", "btn" + (STATE.card === c.id ? " on" : ""), c.label); b.addEventListener("click", () => { photograph(c.id); draw(); }); $("cards").appendChild(b); });
+  clear($("works")); WORK.forEach(w => { const b = el("button", "btn" + (STATE.work === w.id ? " on" : ""), w.label); b.setAttribute("aria-pressed", String(STATE.work === w.id)); b.addEventListener("click", () => { STATE.work = w.id; draw(); }); $("works").appendChild(b); });
+  $("fName").value = STATE.form.name; $("fStreet").value = STATE.form.street;
+  note($("readNote"), STATE.readNote, "No photo yet"); note($("tabletNote"), STATE.tabletNote, "Not checked in yet"); note($("tryNote"), STATE.tryNote, "Nothing asked yet");
+  const n = jobsWaiting(); $("partCount").textContent = String(n); $("partCount").className = "count num" + (n ? "" : " zero");
+  clear($("jobs"));
+  if (!STATE.jobs.length) $("jobs").appendChild(el("div", "empty", "No jobs yet. Check one in on the tablet above."));
+  STATE.jobs.forEach(j => {
+    const d = el("div", "item"), row = el("div", "row");
+    d.appendChild(el("b", "", j.no + "  " + j.work)); d.appendChild(el("p", "", j.name + ", " + j.street));
+    if (j.customer) {
+      const c = street(j.customer), wrong = c && (norm(c.name) !== norm(j.name) || norm(c.street) !== norm(j.street)) && !j.match.byPerson;
+      d.appendChild(el("p", wrong ? "badline" : "", !c ? "New customer, added by a person." : wrong ? "Linked to " + c.id + " at " + c.street + ". That is a different " + c.name + "." : "Linked to " + c.id + " at " + c.street + (j.match.byPerson ? ", chosen by a person." : ", one sure match.")));
+    } else {
+      d.appendChild(el("p", "warnline", j.match.state === "new" ? "Nobody by that name is on file. A person decides." : "More than one possible customer. A person decides."));
+      j.match.options.forEach(id => act(row, "It is " + id + ", " + street(id).street, () => choose(j, id)));
+      act(row, "Add as a new customer", () => choose(j, "new"));
+    }
+    if (j.part) d.appendChild(el("p", j.part.here ? "" : "warnline", j.part.name + (j.part.here ? ": here." : ": on order.")));
+    d.appendChild(el("p", j.stale ? "warnline" : "", "Sheets printed: " + j.sheets + (j.stale ? ". The last one is out of date." : ".")));
+    if (j.note) d.appendChild(el("p", "", j.note));
+    const st = el("div", "steps"); STAGES.forEach((s, i) => st.appendChild(el("span", i <= j.stage ? "on" : "", s))); d.appendChild(st);
+    if (j.stage < 3) {
+      act(row, "Approve", () => approve(j), !j.approved && Boolean(j.customer));
+      if (j.part && !j.part.here) act(row, "Part arrived", () => partArrived(j));
+      if (j.stage < 2) act(row, "Change the job", () => change(j));
+      if (j.stale) act(row, "Print again", () => reprint(j));
+      act(row, "Move to " + STAGES[j.stage + 1].toLowerCase(), () => advance(j), j.approved);
+    }
+    d.appendChild(row); $("jobs").appendChild(d);
+  });
+}
+function resetAll() { STATE.jobs = []; STATE.next = 101; STATE.card = null; STATE.work = "calibrate"; STATE.form = { name: "", street: "" }; STATE.readNote = STATE.tabletNote = STATE.tryNote = null; $("swGuess").checked = false; }
+function ask(action) { const r = server("tablet", action); STATE.tryNote = { bad: !r.ok, head: r.ok ? "Allowed" : "Refused by the server", text: r.text || "" }; draw(); }
+$("fName").addEventListener("input", () => { STATE.form.name = $("fName").value; });
+$("fStreet").addEventListener("input", () => { STATE.form.street = $("fStreet").value; });
+$("checkin").addEventListener("click", () => { checkIn($("swGuess").checked); draw(); });
+$("tryList").addEventListener("click", () => ask("job.list")); $("tryOpen").addEventListener("click", () => ask("customer.open"));
+$("reset").addEventListener("click", () => { resetAll(); draw(); });
+draw();
+</script>
+<footer style="padding:18px 14px;font:13px/1.5 system-ui,sans-serif;color:#9aa4af;background:#07090c">Made-up data. <a href="/" style="color:#7cc8ff">Donald Cox</a> · <a href="/donald-cox-resume.pdf" style="color:#7cc8ff" target="_blank" rel="noopener">Resume</a> · <a href="mailto:don@doncox.ai" style="color:#7cc8ff">don@doncox.ai</a> · <a href="/privacy/" style="color:#7cc8ff">Privacy</a> · <a href="/terms/" style="color:#7cc8ff">Terms</a></footer>
+</body>
+</html>
